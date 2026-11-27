@@ -166,6 +166,14 @@ const ECOSYSTEM_NODES: EcosystemNode[] = [
   },
 ];
 
+function assetUrl(p: string): string {
+  if (!p.startsWith("/")) return p;
+  if (typeof window !== "undefined" && window.location.pathname.startsWith("/PortaolioAre")) {
+    return `/PortaolioAre${p}`;
+  }
+  return p;
+}
+
 export function OrganismPortfolioShowcase() {
   const [typedGreeting, setTypedGreeting] = useState("");
   const [typedName, setTypedName] = useState("");
@@ -447,12 +455,12 @@ export function OrganismPortfolioShowcase() {
               <div className="relative lg:col-span-6">
                 <div className="relative mx-auto flex h-[500px] w-full max-w-[620px] items-center justify-center sm:h-[540px]">
                   <div aria-hidden="true" className="pointer-events-none absolute h-[310px] w-[310px] rounded-full border-2 border-white/45 shadow-[0_0_52px_rgba(99,102,241,0.5)] sm:h-[360px] sm:w-[360px]" />
-                  <img src="/images/float-1.png" alt="Elemento flotante 1" className="float-code-a absolute left-[48%] top-[19%] z-20 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-2xl object-contain drop-shadow-2xl sm:h-52 sm:w-52" />
-                  <img src="/images/float-2.png" alt="Elemento flotante 2" className="float-code-b absolute left-[14%] top-[53%] z-20 h-36 w-36 -translate-x-1/2 -translate-y-1/2 rounded-2xl object-contain drop-shadow-2xl sm:h-44 sm:w-44" />
-                  <img src="/images/float-3.png" alt="Elemento flotante 3" className="float-code-c absolute right-[14%] top-[51%] z-20 h-36 w-36 translate-x-1/2 -translate-y-1/2 rounded-2xl object-contain drop-shadow-2xl sm:h-44 sm:w-44" />
+                  <img src={assetUrl("/images/float-1.png")} alt="Elemento flotante 1" className="float-code-a absolute left-[48%] top-[19%] z-20 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-2xl object-contain drop-shadow-2xl sm:h-52 sm:w-52" />
+                  <img src={assetUrl("/images/float-2.png")} alt="Elemento flotante 2" className="float-code-b absolute left-[14%] top-[53%] z-20 h-36 w-36 -translate-x-1/2 -translate-y-1/2 rounded-2xl object-contain drop-shadow-2xl sm:h-44 sm:w-44" />
+                  <img src={assetUrl("/images/float-3.png")} alt="Elemento flotante 3" className="float-code-c absolute right-[14%] top-[51%] z-20 h-36 w-36 translate-x-1/2 -translate-y-1/2 rounded-2xl object-contain drop-shadow-2xl sm:h-44 sm:w-44" />
                   <div style={{ clipPath: "circle(50% at 50% 50%)" }} className="relative z-10 flex h-[310px] w-[310px] items-end justify-center overflow-hidden rounded-full sm:h-[360px] sm:w-[360px]">
                     <img
-                      src="/images/avatar-saludo.gif"
+                      src={assetUrl("/images/avatar-saludo.gif")}
                       alt="Avatar de Areanna Boquillon saludando"
                       style={{
                         filter: "contrast(1.05) brightness(1.03) saturate(1.06)",
@@ -496,7 +504,7 @@ export function OrganismPortfolioShowcase() {
                 className="group relative mx-auto flex aspect-[4/4.2] w-full max-w-[320px] items-end justify-center overflow-hidden rounded-[2rem] border-2 border-white/90 transition-transform duration-300 hover:-translate-y-1"
               >
                 <img
-                  src="/images/about-avatar.gif"
+                  src={assetUrl("/images/about-avatar.gif")}
                   alt="Avatar de Areanna Boquillon en Sobre mí"
                   style={{
                     transformOrigin: "50% 100%",
@@ -557,7 +565,7 @@ export function OrganismPortfolioShowcase() {
                 </div>
                 <div className="mt-3 flex h-16 w-full items-center justify-end sm:h-20">
                   {!missingIcons["stat-1"] ? (
-                    <img src="/images/stat-1.png" onError={() => markIconMissing("stat-1")} alt="Icono proyectos" className="h-14 w-14 object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-110 sm:h-16 sm:w-16" />
+                    <img src={assetUrl("/images/stat-1.png")} onError={() => markIconMissing("stat-1")} alt="Icono proyectos" className="h-14 w-14 object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-110 sm:h-16 sm:w-16" />
                   ) : (
                     <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-sm sm:h-16 sm:w-16"><FolderKanban size={24} /></div>
                   )}
@@ -571,7 +579,7 @@ export function OrganismPortfolioShowcase() {
                 </div>
                 <div className="mt-3 flex h-16 w-full items-center justify-end sm:h-20">
                   {!missingIcons["stat-2"] ? (
-                    <img src="/images/stat-2.png" onError={() => markIconMissing("stat-2")} alt="Icono experiencia" style={{ transformOrigin: "100% 60%" }} className="h-14 w-14 scale-[1.85] object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-[1.95] sm:h-16 sm:w-16" />
+                    <img src={assetUrl("/images/stat-2.png")} onError={() => markIconMissing("stat-2")} alt="Icono experiencia" style={{ transformOrigin: "100% 60%" }} className="h-14 w-14 scale-[1.85] object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-[1.95] sm:h-16 sm:w-16" />
                   ) : (
                     <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm sm:h-16 sm:w-16"><GraduationCap size={24} /></div>
                   )}
@@ -585,7 +593,7 @@ export function OrganismPortfolioShowcase() {
                 </div>
                 <div className="mt-3 flex h-16 w-full items-center justify-end sm:h-20">
                   {!missingIcons["stat-3"] ? (
-                    <img src="/images/stat-3.png" onError={() => markIconMissing("stat-3")} alt="Icono ecosistemas" className="h-14 w-14 object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-110 sm:h-16 sm:w-16" />
+                    <img src={assetUrl("/images/stat-3.png")} onError={() => markIconMissing("stat-3")} alt="Icono ecosistemas" className="h-14 w-14 object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-110 sm:h-16 sm:w-16" />
                   ) : (
                     <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-sm sm:h-16 sm:w-16"><Award size={24} /></div>
                   )}
@@ -599,7 +607,7 @@ export function OrganismPortfolioShowcase() {
                 </div>
                 <div className="mt-3 flex h-16 w-full items-center justify-end sm:h-20">
                   {!missingIcons["stat-4"] ? (
-                    <img src="/images/stat-4.png" onError={() => markIconMissing("stat-4")} alt="Icono tecnologías" className="h-14 w-14 object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-110 sm:h-16 sm:w-16" />
+                    <img src={assetUrl("/images/stat-4.png")} onError={() => markIconMissing("stat-4")} alt="Icono tecnologías" className="h-14 w-14 object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-110 sm:h-16 sm:w-16" />
                   ) : (
                     <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-sm sm:h-16 sm:w-16"><Code2 size={24} /></div>
                   )}
@@ -1157,7 +1165,7 @@ export function OrganismPortfolioShowcase() {
                           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-indigo-100 bg-indigo-50/80 p-2">
                             {!isMissing ? (
                               <img
-                                src={item.iconSrc}
+                                src={assetUrl(item.iconSrc)}
                                 onError={() => markIconMissing(item.iconSrc)}
                                 alt={item.title}
                                 className="h-full w-full object-contain"
@@ -1705,7 +1713,7 @@ export function OrganismPortfolioShowcase() {
                 className="relative flex h-44 w-44 items-end justify-center overflow-hidden rounded-full border-2 border-white/35 bg-white/10 shadow-xl sm:h-48 sm:w-48"
               >
                 <img
-                  src="/images/avatar-saludo.gif"
+                  src={assetUrl("/images/avatar-saludo.gif")}
                   alt="Avatar de Areanna Boquillon saludando"
                   style={{
                     transformOrigin: "50% 100%",
