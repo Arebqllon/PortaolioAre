@@ -1,0 +1,16 @@
+{
+  "name": "rag",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "index": "tsx indexer.ts",
+    "search": "tsx search.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "cheerio": "^1.0.0-rc.12",
+    "tsx": "^4.7.1",
+    "typescript": "^5.3.3"
+  }
+}

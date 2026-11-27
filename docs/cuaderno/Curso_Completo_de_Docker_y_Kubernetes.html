@@ -1,0 +1,2731 @@
+<!DOCTYPE html>
+<html lang="es-419" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="showroom">
+  <title>Areanna Nicol Boquillon Ceballos — Portafolio Interactivo 3D Full-Stack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — Dreamy Pastel Ivory, Soft Pink & Lavender */
+      --background: #fdf9fb;
+      --surface-container-low: #ffffff;
+      --surface-container: #f5ebf4;
+      --surface-container-high: #ebdcf2;
+      --surface-tint-pink: #fdeef5;
+      --surface-tint-lavender: #f1ecfc;
+
+      /* Ink */
+      --on-surface: #23192d;
+      --on-surface-variant: #594b68;
+
+      /* Rules */
+      --outline: #d7c9e2;
+      --outline-variant: #ece2f3;
+
+      /* Accents (WCAG AA compliant >= 4.5:1 on ivory & white) */
+      --primary: #b53067;
+      --on-primary: #ffffff;
+      --primary-container: #fce6f0;
+      --on-primary-container: #851b47;
+      --secondary: #64459c;
+      --on-secondary: #ffffff;
+      --secondary-container: #eee8fc;
+      --on-secondary-container: #472d78;
+      --tertiary: #2e223b;
+      --error: #b8283c;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #257353;
+      --positive-container: #e4f5ed;
+      --warning: #945b12;
+      --warning-container: #fdf1e1;
+      --focus: #b53067;
+
+      /* Data series & 3D mesh palette */
+      --data-1: #b53067;
+      --data-2: #64459c;
+      --data-3: #36737a;
+      --data-4: #945b12;
+      --data-context: #c9bdd4;
+      --mesh-pink: #f4a8c8;
+      --mesh-lavender: #c2b0f2;
+      --mesh-ivory: #fff4f8;
+
+      /* Fonts — Strictly sans-serif Poppins + monospace labels, zero italic/cursive */
+      --font-headline: 'Poppins', sans-serif;
+      --font-body: 'Poppins', sans-serif;
+      --font-label: 'Poppins', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Type scale */
+      --display-size: clamp(2.1rem, 1.35rem + 2.8vw, 3.6rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.2vw, 1.05rem);
+      --label-size: 0.78rem;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.875rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Effects */
+      --headline-tracking: -0.03em;
+      --figure-tracking: -0.025em;
+      --tile-shadow: 0 4px 20px rgb(100 69 156 / 0.05);
+      --tile-shadow-hover: 0 14px 36px rgb(181 48 103 / 0.12);
+      --glass-surface: rgb(255 255 255 / 0.82);
+      --glass-border: 1px solid rgb(215 201 226 / 0.65);
+      --hero-glow: radial-gradient(circle at 20% 20%, rgb(252 230 240 / 0.7), transparent 55%),
+                   radial-gradient(circle at 80% 30%, rgb(238 232 252 / 0.75), transparent 55%);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 460ms;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+
+      --background: #120e18;
+      --surface-container-low: #1b1524;
+      --surface-container: #261e33;
+      --surface-container-high: #332844;
+      --surface-tint-pink: #291826;
+      --surface-tint-lavender: #211a33;
+
+      --on-surface: #f7f1f9;
+      --on-surface-variant: #c4b5d1;
+
+      --outline: #473959;
+      --outline-variant: #312640;
+
+      --primary: #f28ab4;
+      --on-primary: #1a0b13;
+      --primary-container: #3d1d2e;
+      --on-primary-container: #ffd8e8;
+      --secondary: #c5b0f8;
+      --on-secondary: #170e28;
+      --secondary-container: #2c2145;
+      --on-secondary-container: #ebe2ff;
+      --tertiary: #f7f1f9;
+      --error: #ff7a8b;
+      --on-error: #24070c;
+
+      --positive: #6ed6ab;
+      --positive-container: #163327;
+      --warning: #f3bd68;
+      --warning-container: #332512;
+      --focus: #f28ab4;
+
+      --data-1: #f28ab4;
+      --data-2: #c5b0f8;
+      --data-3: #76cfd6;
+      --data-4: #f3bd68;
+      --data-context: #5b4d6b;
+      --mesh-pink: #e573a2;
+      --mesh-lavender: #9e88e6;
+      --mesh-ivory: #3a2d4d;
+
+      --tile-shadow: 0 6px 24px rgb(0 0 0 / 0.28);
+      --tile-shadow-hover: 0 14px 36px rgb(242 138 180 / 0.14);
+      --glass-surface: rgb(27 21 36 / 0.84);
+      --glass-border: 1px solid rgb(71 57 89 / 0.65);
+      --hero-glow: radial-gradient(circle at 20% 20%, rgb(61 29 46 / 0.55), transparent 55%),
+                   radial-gradient(circle at 80% 30%, rgb(44 33 69 / 0.6), transparent 55%);
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-style: normal;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      transition: background-color var(--dur-long) var(--ease-out), color var(--dur-long) var(--ease-out);
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-style: normal;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Subtle 3D Background Mesh Canvas */
+    #bg-mesh-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      background-image: var(--hero-glow);
+      background-repeat: no-repeat;
+    }
+
+    .container-main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    .container-main * {
+      min-width: 0;
+    }
+
+    /* Top Header & Discreet Ambient Controls */
+    .topbar {
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      background: var(--glass-surface);
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .brand-name {
+      font-weight: 600;
+      font-size: var(--body-size);
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    .brand-role {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .nav-link {
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-link:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .utility-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Discreet Ambient Music Player */
+    .ambient-player {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--glass-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      box-shadow: var(--tile-shadow);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .icon-btn.compact {
+      min-width: 36px;
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+      border: 0;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .icon-btn.compact:hover {
+      background: var(--surface-container-high);
+    }
+
+    .ambient-meta {
+      display: flex;
+      flex-direction: column;
+      padding-right: var(--space-xs);
+    }
+
+    .ambient-title {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+
+    .ambient-status {
+      font-size: 0.7rem;
+      color: var(--on-surface-variant);
+      line-height: 1.2;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+      padding: 0 var(--space-xs);
+    }
+
+    .eq-bar {
+      width: 3px;
+      height: 4px;
+      border-radius: var(--rounded);
+      background: var(--primary);
+      transition: height var(--dur-short) var(--ease-out);
+    }
+
+    .ambient-player.playing .eq-bar:nth-child(1) { animation: eqBounce 1.1s ease-in-out infinite alternate; }
+    .ambient-player.playing .eq-bar:nth-child(2) { animation: eqBounce 0.85s ease-in-out 0.2s infinite alternate; }
+    .ambient-player.playing .eq-bar:nth-child(3) { animation: eqBounce 1.25s ease-in-out 0.4s infinite alternate; }
+
+    @keyframes eqBounce {
+      from { height: 4px; }
+      to { height: 14px; }
+    }
+
+    .ambient-select {
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-sm);
+      cursor: pointer;
+    }
+
+    .volume-slider {
+      width: 64px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Compact 3D Isometric Icon Badges */
+    .cube-3d-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded-md);
+      background: linear-gradient(135deg, var(--primary-container), var(--secondary-container));
+      border: var(--glass-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      box-shadow: 0 6px 14px rgb(100 69 156 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.6);
+      transform: perspective(240px) rotateX(10deg) rotateY(-10deg);
+      transition: transform var(--dur-short) var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .cube-3d-badge:hover {
+      transform: perspective(240px) rotateX(0deg) rotateY(0deg) scale(1.06);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      text-align: center;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      font-size: var(--label-size);
+      font-weight: 500;
+      margin-bottom: var(--space-md);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.08;
+      margin: 0 auto;
+      max-width: 22ch;
+      color: var(--on-surface);
+      min-height: 2.3em;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 0.88em;
+      background: var(--primary);
+      margin-left: 4px;
+      vertical-align: -0.08em;
+      border-radius: var(--rounded);
+      animation: blinkCursor 0.9s steps(2, start) infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero-subtitle-typed {
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: var(--space-md) auto 0;
+      min-height: 1.6em;
+      max-width: 48ch;
+    }
+
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) auto 0;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-size: var(--body-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--tile-shadow-hover);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-size: var(--body-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+      transform: translateY(-2px);
+    }
+
+    /* Compact 3D Domain Strip */
+    .domain-3d-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .domain-pill-3d {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--tile-shadow);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .domain-pill-3d:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--tile-shadow-hover);
+    }
+
+    .domain-pill-label {
+      text-align: left;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .domain-pill-sub {
+      display: block;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      font-size: 0.72rem;
+    }
+
+    /* KPI Summary Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      text-align: center;
+      box-shadow: var(--tile-shadow);
+    }
+
+    .kpi-value {
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: var(--space-xs);
+    }
+
+    .kpi-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Section Structure */
+    .section-block {
+      padding: var(--space-2xl) 0;
+    }
+
+    .section-band {
+      background: var(--surface-tint-pink);
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .section-band.lavender {
+      background: var(--surface-tint-lavender);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 62ch;
+      margin: 0 auto var(--space-xl);
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+      display: inline-block;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-desc {
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) auto 0;
+    }
+
+    /* 3D Island Interactive Section */
+    .island-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .island-canvas-card {
+      position: relative;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--tile-shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #island-canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 440px;
+      flex: 1;
+      cursor: grab;
+      background: radial-gradient(circle at 50% 45%, var(--surface-tint-lavender), var(--surface-container-low) 75%);
+    }
+
+    #island-canvas-wrap:active {
+      cursor: grabbing;
+    }
+
+    .island-overlay-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+
+    .island-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .island-node-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .node-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .node-chip:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .node-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .island-inspector {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--tile-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .inspector-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      width: fit-content;
+    }
+
+    .inspector-title {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface);
+    }
+
+    .inspector-summary {
+      color: var(--on-surface-variant);
+      margin: 0;
+      font-size: var(--body-size);
+    }
+
+    .tech-tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tech-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      font-weight: 500;
+    }
+
+    .inspector-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      color: var(--on-surface);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.92rem;
+    }
+
+    .inspector-footer {
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive 3D Hover Cards & Projects Grid */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+    }
+
+    .filter-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-pill:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .filter-pill.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-3d-wrapper {
+      perspective: 1000px;
+      container-type: inline-size;
+    }
+
+    .project-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--tile-shadow);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transform-style: preserve-3d;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .project-card:hover {
+      box-shadow: var(--tile-shadow-hover);
+    }
+
+    .project-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .project-domain-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .project-title {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+
+    .project-desc {
+      color: var(--on-surface-variant);
+      font-size: 0.93rem;
+      margin: 0;
+    }
+
+    .arch-toggle-btn {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .arch-toggle-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .arch-drawer {
+      display: none;
+      padding: var(--space-md);
+      border-radius: var(--rounded-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.86rem;
+    }
+
+    .arch-drawer.open {
+      display: block;
+    }
+
+    .arch-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    .arch-step {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .arch-list {
+      margin: 0;
+      padding-left: var(--space-md);
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Technical Learning Timeline */
+    .timeline-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .timeline-steps {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .timeline-btn {
+      text-align: left;
+      width: 100%;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-height: 44px;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .timeline-btn:hover {
+      background: var(--surface-container);
+      transform: translateX(4px);
+    }
+
+    .timeline-btn.active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: var(--tile-shadow);
+    }
+
+    .timeline-index {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--label-size);
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .timeline-btn.active .timeline-index {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .timeline-detail-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--tile-shadow);
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .module-chip-item {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.84rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .module-code {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--secondary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Progress Badges & Review Checklist */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .progress-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--tile-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .progress-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--tile-shadow-hover);
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--rounded);
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .badge-verified {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .review-toggle-btn {
+      margin-top: var(--space-xs);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .review-toggle-btn.checked {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .review-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+    }
+
+    /* Footer */
+    .footer-block {
+      padding: var(--space-2xl) 0;
+      border-top: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .toast-status {
+      position: fixed;
+      bottom: var(--space-lg);
+      right: var(--space-lg);
+      z-index: 30;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--tertiary);
+      color: var(--background);
+      font-size: var(--label-size);
+      font-weight: 500;
+      box-shadow: var(--tile-shadow-hover);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .toast-status.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container & Responsive Breakpoints */
+    @container (max-width: 360px) {
+      .project-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .island-workspace,
+      .timeline-shell,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container-main {
+        padding: 0 var(--space-md);
+      }
+      .nav-pills {
+        display: none;
+      }
+      #island-canvas-wrap {
+        min-height: 340px;
+      }
+      .ambient-meta {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-mesh-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="container-main topbar-inner">
+        <div class="brand-lockup">
+          <div class="cube-3d-badge" aria-hidden="true">
+            <i data-lucide="box" width="20" height="20"></i>
+          </div>
+          <div>
+            <span class="brand-name">Areanna Boquillon</span>
+            <span class="brand-role">Portafolio Técnico Interactivo 3D</span>
+          </div>
+        </div>
+
+        <nav class="nav-pills" aria-label="Navegación principal">
+          <a class="nav-link" href="#ecosistema">Isla 3D</a>
+          <a class="nav-link" href="#ruta-tecnica">Ruta Técnica</a>
+          <a class="nav-link" href="#proyectos">Proyectos</a>
+          <a class="nav-link" href="#progreso">Insignias</a>
+        </nav>
+
+        <div class="utility-cluster">
+          <div class="ambient-player" id="ambient-player" role="region" aria-label="Reproductor de música ambiental">
+            <button type="button" class="icon-btn compact" id="btn-audio-toggle" onclick="toggleAmbientAudio()" aria-label="Reproducir o pausar música ambiental">
+              <i data-lucide="play" width="16" height="16" id="audio-icon"></i>
+            </button>
+            <div class="eq-bars" aria-hidden="true">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </div>
+            <div class="ambient-meta">
+              <span class="ambient-title">Ambiente Pastel</span>
+              <span class="ambient-status" id="audio-status">Pausado</span>
+            </div>
+            <label for="ambient-preset" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Modo sonoro</label>
+            <select id="ambient-preset" class="ambient-select" onchange="changeAmbientPreset(this.value)">
+              <option value="marfil">Marfil Serena</option>
+              <option value="lavanda">Lavanda Suave</option>
+            </select>
+            <label for="ambient-volume" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Volumen ambiental</label>
+            <input type="range" id="ambient-volume" class="volume-slider" min="0" max="100" value="35" oninput="updateAmbientVolume(this.value)">
+          </div>
+
+          <button type="button" class="icon-btn" id="btn-theme-toggle" onclick="toggleTheme()" aria-label="Cambiar entre modo claro y oscuro">
+            <i data-lucide="moon" width="16" height="16" id="theme-icon"></i>
+            <span id="theme-label">Oscuro</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="container-main">
+          <span class="eyebrow-pill">
+            <i data-lucide="sparkles" width="14" height="14" aria-hidden="true"></i>
+            <span>Full-Stack · Arquitectura Web, Móvil y Contenedores</span>
+          </span>
+
+          <h1 class="hero-title" aria-live="polite">
+            <span id="typed-hero-name">Areanna Nicol Boquillon Ceballos</span><span class="typing-cursor" aria-hidden="true"></span>
+          </h1>
+
+          <p class="hero-subtitle-typed" id="typed-hero-role">React &amp; TypeScript · Next.js 14+ · NestJS · Docker &amp; K8s</p>
+
+          <p class="hero-lede">
+            Portafolio interactivo enfocado en arquitectura modular, interfaces declarativas en React y TypeScript,
+            aplicaciones Full-Stack con Next.js 14+, servicios backend en NestJS, despliegue en contenedores Docker y
+            desarrollo móvil multiplataforma con React Native y Expo.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" onclick="scrollToSection('ecosistema')">
+              <i data-lucide="compass" width="18" height="18" aria-hidden="true"></i>
+              <span>Explorar Isla 3D</span>
+            </button>
+            <button type="button" class="btn-secondary" onclick="replayHeroTyping()">
+              <i data-lucide="terminal" width="18" height="18" aria-hidden="true"></i>
+              <span>Repetir escritura</span>
+            </button>
+            <button type="button" class="btn-secondary" onclick="exportTechnicalSummary()">
+              <i data-lucide="download" width="18" height="18" aria-hidden="true"></i>
+              <span>Descargar resumen (.txt)</span>
+            </button>
+          </div>
+
+          <!-- Compact 3D Pillar Strip -->
+          <div class="domain-3d-strip" role="list" aria-label="Pilares técnicos principales">
+            <button type="button" class="domain-pill-3d" onclick="focusIslandAndScroll('react')">
+              <span class="cube-3d-badge" aria-hidden="true"><i data-lucide="atom" width="18" height="18"></i></span>
+              <span class="domain-pill-label">React &amp; TypeScript<span class="domain-pill-sub">Hooks, Vite, CSS Modules</span></span>
+            </button>
+            <button type="button" class="domain-pill-3d" onclick="focusIslandAndScroll('nextjs')">
+              <span class="cube-3d-badge" aria-hidden="true"><i data-lucide="layers" width="18" height="18"></i></span>
+              <span class="domain-pill-label">Next.js 14+<span class="domain-pill-sub">SSR, ISR, Server Actions</span></span>
+            </button>
+            <button type="button" class="domain-pill-3d" onclick="focusIslandAndScroll('nestjs')">
+              <span class="cube-3d-badge" aria-hidden="true"><i data-lucide="server" width="18" height="18"></i></span>
+              <span class="domain-pill-label">NestJS Backend<span class="domain-pill-sub">TypeORM, MongoDB, OpenAPI</span></span>
+            </button>
+            <button type="button" class="domain-pill-3d" onclick="focusIslandAndScroll('devops')">
+              <span class="cube-3d-badge" aria-hidden="true"><i data-lucide="container" width="18" height="18"></i></span>
+              <span class="domain-pill-label">Docker &amp; K8s<span class="domain-pill-sub">Compose, Actions, Nginx</span></span>
+            </button>
+            <button type="button" class="domain-pill-3d" onclick="focusIslandAndScroll('mobile')">
+              <span class="cube-3d-badge" aria-hidden="true"><i data-lucide="smartphone" width="18" height="18"></i></span>
+              <span class="domain-pill-label">React Native<span class="domain-pill-sub">Expo, Mapas, Hardware</span></span>
+            </button>
+          </div>
+
+          <!-- Verifiable KPI Metrics from Source Curriculum -->
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <div class="kpi-value">5</div>
+              <div class="kpi-label">Ecosistemas Técnicos</div>
+              <div class="kpi-caption">Frontend, Full-Stack, Backend, DevOps y Móvil</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-value">96</div>
+              <div class="kpi-label">Módulos Documentados</div>
+              <div class="kpi-caption">21 React/TS · 26 Next.js · 17 NestJS · 11 DevOps · 21 Móvil</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-value">CRUD</div>
+              <div class="kpi-label">Integración HTTP Completa</div>
+              <div class="kpi-caption">GET, POST, PATCH, DELETE y Fetch API asíncrono</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-value">E2E</div>
+              <div class="kpi-label">Producción Contenerizada</div>
+              <div class="kpi-caption">Multi-Stage Docker, GitHub Actions y Kubernetes</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive 3D Island Section -->
+      <section class="section-block section-band" id="ecosistema">
+        <div class="container-main">
+          <div class="section-header">
+            <span class="section-kicker">EXPLORADOR ESPACIAL 3D</span>
+            <h2 class="section-title" data-typing="Isla 3D del Ecosistema Tecnológico">Isla 3D del Ecosistema Tecnológico</h2>
+            <p class="section-desc">
+              Gira la isla arrastrando el lienzo y selecciona cualquiera de los cinco nodos flotantes para inspeccionar
+              las competencias reales verificadas en cada entorno.
+            </p>
+          </div>
+
+          <div class="island-node-selector" role="tablist" aria-label="Nodos de la isla tecnológica">
+            <button type="button" class="node-chip active" id="chip-react" onclick="selectIslandNode('react')">React &amp; TypeScript</button>
+            <button type="button" class="node-chip" id="chip-nextjs" onclick="selectIslandNode('nextjs')">Next.js 14+ Full-Stack</button>
+            <button type="button" class="node-chip" id="chip-nestjs" onclick="selectIslandNode('nestjs')">NestJS &amp; Bases de Datos</button>
+            <button type="button" class="node-chip" id="chip-devops" onclick="selectIslandNode('devops')">Docker, CI/CD &amp; K8s</button>
+            <button type="button" class="node-chip" id="chip-mobile" onclick="selectIslandNode('mobile')">React Native &amp; Expo</button>
+          </div>
+
+          <div class="island-workspace">
+            <div class="island-canvas-card">
+              <div id="island-canvas-wrap" aria-label="Escena 3D interactiva de habilidades técnicas"></div>
+              <div class="island-overlay-bar">
+                <span class="island-hint">
+                  <i data-lucide="move-3d" width="16" height="16" aria-hidden="true"></i>
+                  <span>Arrastra para rotar · Haz clic en un nodo 3D o usa las píldoras superiores</span>
+                </span>
+                <button type="button" class="icon-btn" onclick="resetIslandCamera()">
+                  <i data-lucide="rotate-ccw" width="15" height="15" aria-hidden="true"></i>
+                  <span>Centrar vista</span>
+                </button>
+              </div>
+            </div>
+
+            <aside class="island-inspector" id="island-inspector" aria-live="polite">
+              <div>
+                <span class="inspector-badge" id="ins-badge">FRONTEND &amp; INTERFACES</span>
+                <h3 class="inspector-title" id="ins-title">React y TypeScript</h3>
+                <p class="inspector-summary" id="ins-summary">
+                  Construcción de interfaces declarativas mediante componentes funcionales reutilizables, JSX, flujo de props y manejo inmutable del estado.
+                </p>
+              </div>
+
+              <div class="tech-tags-wrap" id="ins-tags"></div>
+
+              <ul class="inspector-list" id="ins-points"></ul>
+
+              <div class="inspector-footer">
+                <span id="ins-source-count">21 sesiones verificadas + Curso práctico CRUD</span>
+                <button type="button" class="btn-secondary" onclick="filterProjectsFromInspector()">
+                  <span>Ver proyectos del área</span>
+                  <i data-lucide="arrow-right" width="15" height="15" aria-hidden="true"></i>
+                </button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Real Technical Journey Timeline -->
+      <section class="section-block" id="ruta-tecnica">
+        <div class="container-main">
+          <div class="section-header">
+            <span class="section-kicker">LÍNEA DE TIEMPO VERIFICABLE</span>
+            <h2 class="section-title" data-typing="Ruta de Formación y Evolución Técnica">Ruta de Formación y Evolución Técnica</h2>
+            <p class="section-desc">
+              Recorrido progresivo basado directamente en los temarios documentados: desde los fundamentos declarativos
+              en React y TypeScript hasta orquestación con Kubernetes y aplicaciones nativas.
+            </p>
+          </div>
+
+          <div class="timeline-shell">
+            <div class="timeline-steps" role="list" aria-label="Etapas de formación técnica">
+              <button type="button" class="timeline-btn active" id="tl-btn-0" onclick="selectTimelineStage(0)">
+                <span class="timeline-index">01</span>
+                <span>
+                  <strong>React y TypeScript con Vite</strong><br>
+                  <small style="color:var(--on-surface-variant);">21 lecciones + Proyecto práctico TodoApp CRUD</small>
+                </span>
+              </button>
+              <button type="button" class="timeline-btn" id="tl-btn-1" onclick="selectTimelineStage(1)">
+                <span class="timeline-index">02</span>
+                <span>
+                  <strong>Backend Escalable con NestJS</strong><br>
+                  <small style="color:var(--on-surface-variant);">17 módulos · TypeORM, MongoDB, Auth y WebSockets</small>
+                </span>
+              </button>
+              <button type="button" class="timeline-btn" id="tl-btn-2" onclick="selectTimelineStage(2)">
+                <span class="timeline-index">03</span>
+                <span>
+                  <strong>Next.js 14+ Full-Stack &amp; TesloShop</strong><br>
+                  <small style="color:var(--on-surface-variant);">26 módulos · SSR, ISR, Server Actions y PayPal</small>
+                </span>
+              </button>
+              <button type="button" class="timeline-btn" id="tl-btn-3" onclick="selectTimelineStage(3)">
+                <span class="timeline-index">04</span>
+                <span>
+                  <strong>DevOps: Docker, Actions y Kubernetes</strong><br>
+                  <small style="color:var(--on-surface-variant);">11 módulos · Multi-Stage Build, Nginx y K8s</small>
+                </span>
+              </button>
+              <button type="button" class="timeline-btn" id="tl-btn-4" onclick="selectTimelineStage(4)">
+                <span class="timeline-index">05</span>
+                <span>
+                  <strong>Desarrollo Móvil React Native &amp; Expo</strong><br>
+                  <small style="color:var(--on-surface-variant);">21 módulos · TanStack, Mapas, Cámara y Stores</small>
+                </span>
+              </button>
+            </div>
+
+            <div class="timeline-detail-card" id="timeline-detail-card" aria-live="polite">
+              <span class="inspector-badge" id="tl-badge">ETAPA 01 · FRONTEND MODERNO</span>
+              <h3 class="inspector-title" id="tl-title" style="margin-top:var(--space-sm);">Fundamentos de React, TypeScript y Flujo CRUD</h3>
+              <p class="inspector-summary" id="tl-desc" style="margin-top:var(--space-sm);">
+                Dominio de Virtual DOM, compilación JSX vía Babel, arquitectura modular por componentes, gestión de estado inmutable con useState, efectos asíncronos con useEffect y tipado estricto en TypeScript.
+              </p>
+              <div class="module-grid" id="tl-modules"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects & Expandable Architecture Section -->
+      <section class="section-block section-band lavender" id="proyectos">
+        <div class="container-main">
+          <div class="section-header">
+            <span class="section-kicker">ARQUITECTURA Y PRÁCTICA REAL</span>
+            <h2 class="section-title" data-typing="Proyectos Técnicos con Vista de Arquitectura">Proyectos Técnicos con Vista de Arquitectura</h2>
+            <p class="section-desc">
+              Filtra por especialidad y despliega el diagrama de arquitectura de cada proyecto documentado para revisar
+              flujos de datos, patrones de estado y stack utilizado.
+            </p>
+          </div>
+
+          <div class="filter-toolbar" role="group" aria-label="Filtros por especialidad">
+            <button type="button" class="filter-pill active" id="flt-all" onclick="filterProjects('all')">Todos (6)</button>
+            <button type="button" class="filter-pill" id="flt-react" onclick="filterProjects('react')">React &amp; TS</button>
+            <button type="button" class="filter-pill" id="flt-nextjs" onclick="filterProjects('nextjs')">Next.js 14+</button>
+            <button type="button" class="filter-pill" id="flt-nestjs" onclick="filterProjects('nestjs')">NestJS Backend</button>
+            <button type="button" class="filter-pill" id="flt-devops" onclick="filterProjects('devops')">DevOps &amp; K8s</button>
+            <button type="button" class="filter-pill" id="flt-mobile" onclick="filterProjects('mobile')">Móvil Expo</button>
+          </div>
+
+          <div class="projects-grid" id="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- Progress Badges & Interactive Competency Verification -->
+      <section class="section-block" id="progreso">
+        <div class="container-main">
+          <div class="section-header">
+            <span class="section-kicker">VERIFICACIÓN CURRICULAR</span>
+            <h2 class="section-title" data-typing="Insignias de Progreso y Dominio Técnico">Insignias de Progreso y Dominio Técnico</h2>
+            <p class="section-desc">
+              Métricas reales extraídas de la estructura modular documentada en los directorios de formación. Puedes marcar
+              las áreas que ya revisaste para guardar tu recorrido en esta sesión.
+            </p>
+          </div>
+
+          <div class="review-summary-bar">
+            <div>
+              <strong id="review-counter-text">0 de 5 áreas revisadas</strong>
+              <span style="display:block;font-size:var(--label-size);color:var(--on-surface-variant);">
+                Estado guardado automáticamente mediante la API de la aplicación
+              </span>
+            </div>
+            <button type="button" class="btn-secondary" id="btn-reset-reviews" onclick="resetReviewedAreas(this)">
+              <i data-lucide="refresh-cw" width="15" height="15" aria-hidden="true"></i>
+              <span>Reiniciar revisión</span>
+            </button>
+          </div>
+
+          <div class="badges-grid" id="badges-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-block">
+      <div class="container-main footer-grid">
+        <div>
+          <strong style="color:var(--on-surface);font-size:var(--body-size);">Areanna Nicol Boquillon Ceballos</strong>
+          <p style="margin:var(--space-xs) 0 0;">
+            Portafolio Técnico 3D construido exclusivamente con información verificable de las fuentes documentadas del proyecto:
+            curso práctico <em>CURSO de REACT desde cero 2025</em> (rocoDev) y registros curriculares de formación en
+            React con TypeScript, Next.js 14+ (TesloShop y AdminTodos), NestJS, Docker &amp; Kubernetes, y React Native con Expo.
+          </p>
+        </div>
+        <div>
+          <strong style="color:var(--on-surface);">Integridad y Veracidad</strong>
+          <p style="margin:var(--space-xs) 0 0;">
+            Este portafolio omite deliberadamente empresas ficticias, métricas inventadas o enlaces externos no verificados.
+            Todas las tecnologías, módulos y flujos arquitectónicos mostrados corresponden directamente al material de origen.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast-status" id="toast-status" role="status" aria-live="polite"></div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       1. GROUNDED SOURCE DATA (100% Verifiable from provided transcripts & folders)
+       ========================================================================= */
+    var ISLAND_DATA = {
+      react: {
+        id: 'react',
+        badge: `FRONTEND & INTERFACES`,
+        title: `React y TypeScript (Vite + CSS Modules)`,
+        summary: `Desarrollo de interfaces de usuario declarativas basadas en componentes funcionales reutilizables, Virtual DOM para actualizaciones eficientes y tipado estático con TypeScript.`,
+        tags: [`React`, `TypeScript`, `Vite`, `JSX & Babel`, `useState`, `useEffect`, `CSS Modules`, `Fetch API`, `Lucide React`],
+        points: [
+          `Estructura de proyecto Vite: separación limpia entre public/, src/, assets/, components/ y main.jsx conectado a #root.`,
+          `Hooks nativos: manejo inmutable de arreglos en useState (operador spread y .filter()/.map()) y peticiones asíncronas en useEffect con async/await y try/catch.`,
+          `Tipado con TypeScript: interfaces, enumeraciones, desestructuración de objetos y arreglos, funciones con múltiples retornos y promesas.`,
+          `Estilización aislada con archivos .module.css para generar hashes únicos y evitar colisiones de cascada CSS.`
+        ],
+        sourceNote: `21 lecciones TS/React + Curso práctico TodoApp CRUD`
+      },
+      nextjs: {
+        id: 'nextjs',
+        badge: `FULL-STACK & RENDERIZADO`,
+        title: `Next.js 14+ Full-Stack & E-Commerce`,
+        summary: `Arquitectura híbrida servidor-cliente con Server Side Rendering (SSR), Incremental Static Generation (ISR), Server Actions con actualizaciones optimistas y autenticación protegida.`,
+        tags: [`Next.js 14+`, `SSR & ISR`, `Server Actions`, `Optimistic Updates`, `Redux`, `Auth.js / NextAuth`, `API Routes`, `PayPal`],
+        points: [
+          `Renderizado híbrido: Server Side + Client Side Rendering, generación dinámica e Incremental & Static Generation.`,
+          `Estado global y persistencia: Redux con LocalStorage para favoritos y manejo de Cookies tanto en servidor como en cliente.`,
+          `Seguridad y API: Next API Routes (RESTful Handlers), proyecto AdminTodos y protección de rutas mediante Auth.js / NextAuth.`,
+          `Arquitectura E-Commerce TesloShop: base de datos, paginación del servidor, carrito, órdenes, pagos con PayPal y despliegue en Vercel / Docker.`
+        ],
+        sourceNote: `26 módulos verificados de arquitectura Next.js`
+      },
+      nestjs: {
+        id: 'nestjs',
+        badge: `BACKEND & PERSISTENCIA`,
+        title: `NestJS, TypeScript y Bases de Datos`,
+        summary: `Construcción de APIs modulares y robustas en el servidor utilizando Nest CLI, validación estricta con DTOs, ORM relacional y no relacional, WebSockets y documentación OpenAPI.`,
+        tags: [`NestJS`, `TypeScript`, `DTOs`, `PostgreSQL`, `TypeORM`, `MongoDB`, `OpenAPI`, `WebSockets`, `Auth`],
+        points: [
+          `Estructura modular: generación de recursos con Nest CLI (Brands CRUD), DTOs y validación de información de entrada.`,
+          `Persistencia dual: modelado NoSQL en MongoDB (Pokedex con Seed y Paginación) y relacional en PostgreSQL mediante TypeORM y relaciones.`,
+          `Capacidades productivas: carga de archivos, autenticación y autorización, documentación OpenAPI y eventos en tiempo real con WebSockets.`,
+          `Preparación de despliegue: variables de entorno, build de producción y dockerización completa del backend.`
+        ],
+        sourceNote: `17 módulos verificados de NestJS + TypeScript`
+      },
+      devops: {
+        id: 'devops',
+        badge: `CONTENEDORES & CI/CD`,
+        title: `Docker, GitHub Actions y Kubernetes`,
+        summary: `Empaquetado reproducible de aplicaciones mediante imágenes ligeras, orquestación multi-contenedor, automatización de entregas y fundamentos de clústeres Kubernetes.`,
+        tags: [`Docker`, `Docker Compose`, `Multi-Stage Build`, `Volúmenes & Redes`, `GitHub Actions`, `Nginx`, `Kubernetes (K8s)`],
+        points: [
+          `Bases de contenedores: manejo de Volúmenes persistentes y Redes (Networking) para aislar servicios.`,
+          `Arquitectura Multi-container: coordinación de servicios con Docker Compose y creación de imágenes vía Dockerfile.`,
+          `Optimización de imágenes: implementación de Multi-Stage Build para reducir el tamaño en producción y uso de Nginx.`,
+          `Automatización y escala: registros de imágenes, pipelines con GitHub Actions e introducción a Kubernetes (K8s).`
+        ],
+        sourceNote: `11 módulos verificados de Docker & Kubernetes`
+      },
+      mobile: {
+        id: 'mobile',
+        badge: `MÓVIL MULTIPLATAFORMA`,
+        title: `React Native & Expo (iOS y Android)`,
+        summary: `Desarrollo de aplicaciones nativas compartiendo la lógica de React y TypeScript, integrando navegación fluida, peticiones cacheadas y acceso directo al hardware del dispositivo.`,
+        tags: [`React Native`, `Expo`, `Tabs & Drawer`, `TanStack Query`, `InfiniteScroll`, `MapsApp`, `Cámara & Galería`, `Push Notifications`],
+        points: [
+          `Navegación y UI nativa: Tabs, Drawer, temas dinámicos (Theme Changer), Slides, Modals y listas optimizadas con InfiniteScroll.`,
+          `Consumo de APIs: gestión de peticiones HTTP y paginación infinita con TanStack (proyecto MoviesApp).`,
+          `Hardware y sensores: gestión de permisos, mapas y controles (MapsApp), cámara, galería, carga de imágenes y Push Notifications.`,
+          `Ciclo completo: conexión con backend personalizado autenticado (Productos App) hasta publicación en PlayStore y AppStore.`
+        ],
+        sourceNote: `21 módulos verificados de React Native & Expo`
+      }
+    };
+
+    var TIMELINE_STAGES = [
+      {
+        badge: `ETAPA 01 · FRONTEND & TYPESCRIPT`,
+        title: `React desde cero, TypeScript y Proyecto CRUD`,
+        desc: `Consolidación del modelo mental declarativo de React: Virtual DOM, componentes en PascalCase, JSX compilado con Babel, hooks esenciales (useState y useEffect), CSS Modules con Vite y tipado estricto con interfaces, enumeraciones y promesas.`,
+        modules: [
+          { code: `L01–L03`, label: `Entorno Vite, estructura src/ y puntos clave de React` },
+          { code: `L04–L08`, label: `Interfaces TypeScript, arreglos y componente ItemCounter` },
+          { code: `L09–L13`, label: `Props, múltiples retornos, eventos, useState y CSS Modules` },
+          { code: `L17–L21`, label: `Promesas, Giphy API, Fetch API, optimización y Async/Await` },
+          { code: `CRUD`, label: `App de Notas con json-server (GET, POST, PATCH, DELETE)` },
+          { code: `PATRÓN`, label: `Estado inmutable y prevención de loops en renderizado` }
+        ]
+      },
+      {
+        badge: `ETAPA 02 · BACKEND CON NESTJS`,
+        title: `APIs Modulares, DTOs, Bases de Datos y WebSockets`,
+        desc: `Construcción del lado servidor con TypeScript y NestJS: desde validación de datos y generación de recursos hasta persistencia en MongoDB y PostgreSQL con TypeORM, seguridad y despliegue dockerizado.`,
+        modules: [
+          { code: `01–04`, label: `TypeScript aplicado, primeros pasos en Nest, DTOs y validación` },
+          { code: `05–06`, label: `Nest CLI Resource (Brands CRUD) y build de producción` },
+          { code: `07–08`, label: `MongoDB Pokedex, Seed de datos y Paginación` },
+          { code: `10–11`, label: `TypeORM con PostgreSQL y relaciones entre entidades` },
+          { code: `12–15`, label: `Carga de archivos, Autenticación, OpenAPI y WebSockets` },
+          { code: `09 & 16`, label: `Variables de entorno, Dockerizar backend y despliegue` }
+        ]
+      },
+      {
+        badge: `ETAPA 03 · NEXT.JS 14+ FULL-STACK`,
+        title: `Renderizado Híbrido y E-Commerce TesloShop`,
+        desc: `Integración Full-Stack con Next.js 14+: equilibrio entre SSR, CSR e ISR, estado global con Redux, mutaciones optimistas con Server Actions, autenticación Auth.js y arquitectura completa de tienda en línea.`,
+        modules: [
+          { code: `01–06`, label: `SSR, CSR, generación dinámica e Incremental Static Generation` },
+          { code: `07–11`, label: `Redux + LocalStorage, API Routes, AdminTodos y Server Actions` },
+          { code: `12–13`, label: `Cookies (Server/Client) y Auth.js para protección de rutas` },
+          { code: `14–18`, label: `Diseño TesloShop, base de datos, paginación servidor y Producto` },
+          { code: `19–23`, label: `Carrito, NextAuth, dirección de entrega, órdenes y pagos PayPal` },
+          { code: `24–25`, label: `Mantenimientos administrativos y despliegue a Vercel / Docker` }
+        ]
+      },
+      {
+        badge: `ETAPA 04 · DEVOPS & CONTENEDORES`,
+        title: `Docker, Multi-Stage Build, GitHub Actions y K8s`,
+        desc: `Estandarización de entornos de desarrollo y producción mediante contenedores aislados, redes y volúmenes persistentes, automatización continua y fundamentos de orquestación.`,
+        modules: [
+          { code: `01–03`, label: `Bases de Docker, Volúmenes persistentes y Redes (Networking)` },
+          { code: `04`, label: `Aplicaciones Multi-container con Docker Compose` },
+          { code: `05–06`, label: `Dockerfiles personalizados y optimización Multi-Stage Build` },
+          { code: `07–08`, label: `Deployments, Registros y automatización con GitHub Actions` },
+          { code: `09`, label: `Configuración y uso de servidor Nginx con contenedores` },
+          { code: `10`, label: `Introducción a orquestación de clústeres con Kubernetes (K8s)` }
+        ]
+      },
+      {
+        badge: `ETAPA 05 · MÓVIL CON REACT NATIVE & EXPO`,
+        title: `Aplicaciones Nativas iOS/Android con Hardware`,
+        desc: `Extensión del ecosistema React al desarrollo móvil nativo con Expo: navegación avanzada, consumo HTTP optimizado, integración de mapas, cámara y publicación en tiendas oficiales.`,
+        modules: [
+          { code: `01–07`, label: `Expo, Calculator App, estilos nativos y navegación Tabs/Drawer` },
+          { code: `08–09`, label: `MoviesApp con peticiones HTTP vía TanStack e InfiniteScroll` },
+          { code: `10–12`, label: `Components App: Theme Changer, Slides, Lists y Modals` },
+          { code: `13–15`, label: `Push Notifications y MapsApp (permisos, mapas y controles)` },
+          { code: `16–19`, label: `Productos App con backend, Auth, Cámara, galería y carga` },
+          { code: `20`, label: `Preparación y publicación para PlayStore y AppStore` }
+        ]
+      }
+    ];
+
+    var PROJECTS_DATA = [
+      {
+        id: `proj-todo`,
+        category: `react`,
+        domainLabel: `React · Vite · CSS Modules`,
+        title: `TodoApp CRUD con Estado Inmutable`,
+        desc: `Aplicación de notas modularizada en React con operaciones CRUD reales sobre API simulada con json-server, edición en línea, toggle de completado y estilos aislados con CSS Modules.`,
+        stack: [`React`, `Vite`, `useState / useEffect`, `CSS Modules`, `Fetch API`, `Lucide React`, `json-server`],
+        flow: [`App.jsx`, `TodoApp`, `TodoForm / EditNoteForm`, `Fetch API`, `db.json`],
+        archPoints: [
+          `Separación de responsabilidades: TodoApp gestiona el estado maestro de notas y pasa callbacks (onAgregarNota, onEditarNota) por props.`,
+          `Actualizaciones inmutables: uso de spread ([...notas, nueva]), .filter() para eliminar y .map() por ID para edición parcial.`,
+          `Aislamiento visual: clases generadas por Vite mediante archivos .module.css evitando conflictos globales.`
+        ]
+      },
+      {
+        id: `proj-teslo`,
+        category: `nextjs`,
+        domainLabel: `Next.js 14+ · Full-Stack`,
+        title: `TesloShop E-Commerce Full-Stack`,
+        desc: `Plataforma de comercio electrónico completa con renderizado híbrido SSR/ISR, paginación del lado del servidor, autenticación con NextAuth, carrito persistente, órdenes y pagos PayPal.`,
+        stack: [`Next.js 14+`, `Server Actions`, `Auth.js / NextAuth`, `PayPal`, `Cookies`, `Docker / Vercel`],
+        flow: [`App Router`, `Server Actions`, `Base de Datos`, `NextAuth`, `PayPal Checkout`],
+        archPoints: [
+          `Optimistic Updates en Next 14+ y Server Actions para mutaciones de carrito y órdenes sin recargas completas.`,
+          `Control de acceso con Cookies en servidor/cliente y protección de rutas administrativas mediante Auth.js.`,
+          `Despliegue preparado tanto para Vercel como empaquetado en imágenes Docker.`
+        ]
+      },
+      {
+        id: `proj-nest-api`,
+        category: `nestjs`,
+        domainLabel: `NestJS · TypeScript · DB`,
+        title: `Ecosistema Backend: Brands CRUD, Pokedex y WebSockets`,
+        desc: `Servicios backend estructurados con Nest CLI, validación mediante DTOs, persistencia con MongoDB y PostgreSQL/TypeORM, documentación OpenAPI y comunicación en tiempo real.`,
+        stack: [`NestJS`, `TypeScript`, `DTOs`, `MongoDB`, `PostgreSQL`, `TypeORM`, `OpenAPI`, `WebSockets`],
+        flow: [`Controller + DTO`, `Service`, `TypeORM / Mongoose`, `OpenAPI Docs`, `WebSocket Gateway`],
+        archPoints: [
+          `Validación declarativa de contratos de entrada con DTOs y generación de builds listos para producción.`,
+          `Modelado relacional en PostgreSQL con TypeORM junto a Seed y paginación en MongoDB Pokedex.`,
+          `Autenticación, carga de archivos y contenedorización Docker lista para producción.`
+        ]
+      },
+      {
+        id: `proj-mobile-suite`,
+        category: `mobile`,
+        domainLabel: `React Native · Expo`,
+        title: `Suite Móvil: MoviesApp, MapsApp y Productos App`,
+        desc: `Conjunto de aplicaciones nativas para iOS y Android con Expo que cubren consumo HTTP con TanStack, geolocalización y permisos de mapas, cámara/galería y notificaciones push.`,
+        stack: [`React Native`, `Expo`, `TanStack`, `Tabs & Drawer`, `Maps & Permisos`, `Cámara`, `Push Notifications`],
+        flow: [`Expo Router / Nav`, `TanStack Query`, `APIs Nativas`, `Backend Auth`, `Stores`],
+        archPoints: [
+          `MoviesApp: peticiones HTTP optimizadas con TanStack e InfiniteScroll para catálogos fluidos.`,
+          `MapsApp & Productos App: solicitud segura de permisos, controles de mapa, cámara/galería y autenticación contra backend propio.`,
+          `Components App: soporte de temas dinámicos (Theme Changer), Modals, Slides y empaquetado para PlayStore/AppStore.`
+        ]
+      },
+      {
+        id: `proj-devops-k8s`,
+        category: `devops`,
+        domainLabel: `Docker · CI/CD · Kubernetes`,
+        title: `Pipeline Multi-Contenedor y Orquestación K8s`,
+        desc: `Flujo de infraestructura reproducible con Dockerfiles optimizados por Multi-Stage Build, composición multi-contenedor, servidor Nginx, pipelines automáticos en GitHub Actions e introducción a K8s.`,
+        stack: [`Docker`, `Docker Compose`, `Multi-Stage Build`, `Nginx`, `GitHub Actions`, `Kubernetes`],
+        flow: [`Dockerfile`, `Multi-Stage`, `Compose + Redes`, `GitHub Actions`, `Nginx / K8s`],
+        archPoints: [
+          `Aislamiento de servicios mediante Volúmenes para persistencia y Redes Docker dedicadas.`,
+          `Reducción de superficie y peso de imágenes mediante etapas Multi-Stage Build.`,
+          `Integración continua con GitHub Actions para construcción automática de imágenes y despliegue a registros.`
+        ]
+      },
+      {
+        id: `proj-ts-web`,
+        category: `react`,
+        domainLabel: `TypeScript · Next API`,
+        title: `Giphy Explorer, AdminTodos y Estado Global`,
+        desc: `Aplicaciones orientadas al consumo tipado de APIs externas e internas con Fetch API, interfaces TypeScript, Next API Routes RESTful y manejo de estado global con Redux y favoritos.`,
+        stack: [`TypeScript`, `Fetch API`, `Giphy API`, `Next API Routes`, `Redux`, `LocalStorage`],
+        flow: [`Interfaces TS`, `Async/Await Fetch`, `Redux Store`, `API Handlers`, `UI Optimizada`],
+        archPoints: [
+          `Contratos tipados mediante interfaces y enumeraciones TypeScript para respuestas de API (Giphy API).`,
+          `Manejo de estado global compartido con Redux y persistencia sincronizada de favoritos en LocalStorage.`,
+          `Endpoints RESTful propios con Next API Routes integrados en la arquitectura de AdminTodos.`
+        ]
+      }
+    ];
+
+    var PROGRESS_BADGES = [
+      {
+        id: `prog-react`,
+        area: `React & TypeScript`,
+        completed: 21,
+        total: 21,
+        unit: `lecciones + CRUD`,
+        detail: `Componentes, JSX, Hooks (useState/useEffect), CSS Modules, Vite, Interfaces TS, Fetch API y App de Notas.`
+      },
+      {
+        id: `prog-nextjs`,
+        area: `Next.js 14+ Full-Stack`,
+        completed: 26,
+        total: 26,
+        unit: `módulos`,
+        detail: `SSR/CSR/ISR, Server Actions, Optimistic Updates, Redux, Auth.js, API Routes y E-Commerce TesloShop.`
+      },
+      {
+        id: `prog-nestjs`,
+        area: `NestJS Backend`,
+        completed: 17,
+        total: 17,
+        unit: `módulos`,
+        detail: `DTOs, Brands CRUD, MongoDB Pokedex, PostgreSQL + TypeORM, Carga de archivos, Auth, OpenAPI y WebSockets.`
+      },
+      {
+        id: `prog-devops`,
+        area: `Docker, Actions & K8s`,
+        completed: 11,
+        total: 11,
+        unit: `módulos`,
+        detail: `Volúmenes, Redes, Docker Compose, Multi-Stage Build, GitHub Actions, Nginx e introducción a Kubernetes.`
+      },
+      {
+        id: `prog-mobile`,
+        area: `React Native & Expo`,
+        completed: 21,
+        total: 21,
+        unit: `módulos`,
+        detail: `Tabs/Drawer, TanStack MoviesApp, Theme Changer, Push Notifications, MapsApp, Cámara y PlayStore/AppStore.`
+      }
+    ];
+
+    /* =========================================================================
+       2. APPLICATION STATE & PERSISTENCE (notebookAppApi)
+       ========================================================================= */
+    var appState = {
+      theme: `light`,
+      selectedNode: `react`,
+      timelineStage: 0,
+      projectFilter: `all`,
+      expandedProjects: [],
+      reviewedAreas: []
+    };
+
+    function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState).catch(function () {});
+      }
+    }
+
+    function showToast(message) {
+      var el = document.getElementById('toast-status');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(function () {
+        el.classList.remove('show');
+      }, 2400);
+    }
+
+    /* =========================================================================
+       3. THEME MANAGEMENT (Light Dreamy Pastel / Optional Nocturnal Pastel)
+       ========================================================================= */
+    function applyTheme(theme) {
+      appState.theme = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', appState.theme);
+      var lbl = document.getElementById('theme-label');
+      var icon = document.getElementById('theme-icon');
+      if (lbl) lbl.textContent = appState.theme === 'dark' ? 'Claro' : 'Oscuro';
+      if (icon) {
+        icon.setAttribute('data-lucide', appState.theme === 'dark' ? 'sun' : 'moon');
+        if (window.lucide) window.lucide.createIcons();
+      }
+      refreshThreeColors();
+    }
+
+    function toggleTheme() {
+      var next = appState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      saveAppState();
+      showToast(next === 'dark' ? `Modo oscuro activado` : `Modo claro Dreamy Pastel activado`);
+    }
+
+    /* =========================================================================
+       4. ANIMATED TYPING EFFECT FOR MAIN TITLES
+       ========================================================================= */
+    var typingTimers = [];
+
+    function clearTypingTimers() {
+      for (var i = 0; i < typingTimers.length; i++) {
+        clearTimeout(typingTimers[i]);
+      }
+      typingTimers = [];
+    }
+
+    function typeTextInto(el, fullText, speedMs, startDelayMs, onDone) {
+      if (!el) return;
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) {
+        el.textContent = fullText;
+        if (onDone) onDone();
+        return;
+      }
+      el.textContent = '';
+      var idx = 0;
+      function step() {
+        idx += 1;
+        el.textContent = fullText.slice(0, idx);
+        if (idx < fullText.length) {
+          var t = setTimeout(step, speedMs);
+          typingTimers.push(t);
+        } else if (onDone) {
+          onDone();
+        }
+      }
+      var initT = setTimeout(step, startDelayMs);
+      typingTimers.push(initT);
+    }
+
+    function replayHeroTyping() {
+      clearTypingTimers();
+      var nameEl = document.getElementById('typed-hero-name');
+      var roleEl = document.getElementById('typed-hero-role');
+      typeTextInto(nameEl, `Areanna Nicol Boquillon Ceballos`, 42, 60, function () {
+        typeTextInto(roleEl, `React & TypeScript · Next.js 14+ · NestJS · Docker & K8s`, 26, 120);
+      });
+    }
+
+    function initSectionHeadingTyping() {
+      var headings = document.querySelectorAll('.section-title[data-typing]');
+      if (!headings.length) return;
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced || typeof IntersectionObserver === 'undefined') return;
+
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var target = entry.target;
+            var txt = target.getAttribute('data-typing');
+            if (txt && !target.dataset.typedDone) {
+              target.dataset.typedDone = '1';
+              typeTextInto(target, txt, 24, 40);
+            }
+            obs.unobserve(target);
+          }
+        });
+      }, { threshold: 0.25 });
+
+      headings.forEach(function (h) {
+        obs.observe(h);
+      });
+    }
+
+    /* =========================================================================
+       5. DISCREET AMBIENT MUSIC PLAYER (Web Audio API Soft Pastel Synthesis)
+       ========================================================================= */
+    var audioCtx = null;
+    var masterGain = null;
+    var ambientInterval = null;
+    var isPlayingAudio = false;
+    var audioPreset = 'marfil';
+    var audioVolume = 0.35;
+    var chordStep = 0;
+
+    var PRESET_CHORDS = {
+      marfil: [
+        [261.63, 329.63, 392.00, 493.88],
+        [220.00, 261.63, 329.63, 392.00],
+        [174.61, 220.00, 261.63, 349.23],
+        [196.00, 246.94, 293.66, 392.00]
+      ],
+      lavanda: [
+        [293.66, 349.23, 440.00, 523.25],
+        [246.94, 293.66, 392.00, 440.00],
+        [220.00, 261.63, 329.63, 440.00],
+        [196.00, 246.94, 329.63, 392.00]
+      ]
+    };
+
+    function playSoftChord() {
+      if (!audioCtx || !masterGain || !isPlayingAudio) return;
+      var chords = PRESET_CHORDS[audioPreset] || PRESET_CHORDS.marfil;
+      var freqs = chords[chordStep % chords.length];
+      chordStep += 1;
+
+      var now = audioCtx.currentTime;
+      for (var i = 0; i < freqs.length; i++) {
+        var osc = audioCtx.createOscillator();
+        var noteGain = audioCtx.createGain();
+        var filter = audioCtx.createBiquadFilter();
+
+        osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freqs[i], now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(950, now);
+
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.linearRampToValueAtTime(0.055, now + 0.9);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 3.8);
+
+        osc.connect(filter);
+        filter.connect(noteGain);
+        noteGain.connect(masterGain);
+
+        osc.start(now + i * 0.14);
+        osc.stop(now + 4.0);
+      }
+    }
+
+    function toggleAmbientAudio() {
+      var player = document.getElementById('ambient-player');
+      var statusEl = document.getElementById('audio-status');
+      var iconEl = document.getElementById('audio-icon');
+
+      if (!audioCtx) {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) {
+          showToast(`Audio Web no disponible en este visor`);
+          return;
+        }
+        audioCtx = new Ctx();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = audioVolume;
+        masterGain.connect(audioCtx.destination);
+      }
+
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      isPlayingAudio = !isPlayingAudio;
+
+      if (isPlayingAudio) {
+        if (player) player.classList.add('playing');
+        if (statusEl) statusEl.textContent = audioPreset === 'lavanda' ? `Lavanda · activo` : `Marfil · activo`;
+        if (iconEl) iconEl.setAttribute('data-lucide', 'pause');
+        playSoftChord();
+        clearInterval(ambientInterval);
+        ambientInterval = setInterval(playSoftChord, 3400);
+      } else {
+        if (player) player.classList.remove('playing');
+        if (statusEl) statusEl.textContent = `Pausado`;
+        if (iconEl) iconEl.setAttribute('data-lucide', 'play');
+        clearInterval(ambientInterval);
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function changeAmbientPreset(preset) {
+      audioPreset = preset === 'lavanda' ? 'lavanda' : 'marfil';
+      var statusEl = document.getElementById('audio-status');
+      if (isPlayingAudio) {
+        if (statusEl) statusEl.textContent = audioPreset === 'lavanda' ? `Lavanda · activo` : `Marfil · activo`;
+        playSoftChord();
+      }
+    }
+
+    function updateAmbientVolume(val) {
+      audioVolume = Math.max(0, Math.min(1, Number(val) / 100));
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(audioVolume, audioCtx.currentTime, 0.08);
+      }
+    }
+
+    /* =========================================================================
+       6. THREE.JS SUBTLE BACKGROUND MESH + INTERACTIVE 3D TECH ISLAND
+       ========================================================================= */
+    var bgSceneObj = null;
+    var islandObj = null;
+
+    function readTokenColor(tokenName, fallbackHex) {
+      var val = getComputedStyle(document.documentElement).getPropertyValue(tokenName).trim();
+      return val || fallbackHex;
+    }
+
+    function initBackgroundMesh() {
+      var canvas = document.getElementById('bg-mesh-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      var scene = new THREE.Scene();
+      var camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.z = 16;
+
+      var pinkColor = new THREE.Color(readTokenColor('--mesh-pink', '#f4a8c8'));
+      var lavColor = new THREE.Color(readTokenColor('--mesh-lavender', '#c2b0f2'));
+
+      var mat1 = new THREE.MeshBasicMaterial({ color: pinkColor, wireframe: true, transparent: true, opacity: 0.22 });
+      var mat2 = new THREE.MeshBasicMaterial({ color: lavColor, wireframe: true, transparent: true, opacity: 0.20 });
+
+      var meshA = new THREE.Mesh(new THREE.IcosahedronGeometry(3.2, 1), mat1);
+      meshA.position.set(-6.5, 2.5, -2);
+      scene.add(meshA);
+
+      var meshB = new THREE.Mesh(new THREE.TorusKnotGeometry(2.1, 0.55, 64, 12), mat2);
+      meshB.position.set(6.8, -2.2, -3);
+      scene.add(meshB);
+
+      var meshC = new THREE.Mesh(new THREE.OctahedronGeometry(2.0, 0), mat1);
+      meshC.position.set(0.5, -5.5, -4);
+      scene.add(meshC);
+
+      // Subtle floating dust particles
+      var particleCount = 48;
+      var posArr = new Float32Array(particleCount * 3);
+      for (var i = 0; i < particleCount; i++) {
+        posArr[i * 3] = (Math.random() - 0.5) * 26;
+        posArr[i * 3 + 1] = (Math.random() - 0.5) * 16;
+        posArr[i * 3 + 2] = (Math.random() - 0.5) * 8 - 2;
+      }
+      var pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+      var pMat = new THREE.PointsMaterial({ color: lavColor, size: 0.14, transparent: true, opacity: 0.45 });
+      var points = new THREE.Points(pGeo, pMat);
+      scene.add(points);
+
+      bgSceneObj = { renderer: renderer, scene: scene, camera: camera, mat1: mat1, mat2: mat2, pMat: pMat };
+
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function animateBg() {
+        requestAnimationFrame(animateBg);
+        if (!prefersReduced) {
+          meshA.rotation.x += 0.0012;
+          meshA.rotation.y += 0.0016;
+          meshB.rotation.x -= 0.0011;
+          meshB.rotation.y += 0.0014;
+          meshC.rotation.y += 0.0018;
+          points.rotation.y += 0.0004;
+        }
+        renderer.render(scene, camera);
+      }
+      animateBg();
+
+      window.addEventListener('resize', function () {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    }
+
+    function initInteractive3DIsland() {
+      var wrap = document.getElementById('island-canvas-wrap');
+      if (!wrap || typeof THREE === 'undefined') return;
+
+      var width = wrap.clientWidth || 640;
+      var height = wrap.clientHeight || 440;
+
+      var renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(width, height);
+      wrap.innerHTML = '';
+      wrap.appendChild(renderer.domElement);
+
+      var scene = new THREE.Scene();
+      var camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+      camera.position.set(0, 4.3, 10.2);
+      camera.lookAt(0, 0.3, 0);
+
+      // Soft studio lighting
+      var ambient = new THREE.AmbientLight(0xffffff, 0.85);
+      scene.add(ambient);
+      var dirLight = new THREE.DirectionalLight(0xffffff, 0.85);
+      dirLight.position.set(6, 10, 7);
+      scene.add(dirLight);
+      var rimLight = new THREE.PointLight(0xf4a8c8, 1.1, 24);
+      rimLight.position.set(-5, 3, -4);
+      scene.add(rimLight);
+
+      var islandGroup = new THREE.Group();
+      scene.add(islandGroup);
+
+      // Floating layered pastel island base
+      var baseColor = new THREE.Color(readTokenColor('--mesh-ivory', '#fff4f8'));
+      var pinkColor = new THREE.Color(readTokenColor('--mesh-pink', '#f4a8c8'));
+      var lavColor = new THREE.Color(readTokenColor('--mesh-lavender', '#c2b0f2'));
+      var accentPink = new THREE.Color(readTokenColor('--primary', '#b53067'));
+      var accentLav = new THREE.Color(readTokenColor('--secondary', '#64459c'));
+
+      var topDeckMat = new THREE.MeshStandardMaterial({ color: baseColor, roughness: 0.45, metalness: 0.08 });
+      var underConeMat = new THREE.MeshStandardMaterial({ color: lavColor, roughness: 0.6, metalness: 0.12 });
+      var ringMat = new THREE.MeshBasicMaterial({ color: pinkColor, transparent: true, opacity: 0.48 });
+
+      var topDeck = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.1, 0.55, 36), topDeckMat);
+      topDeck.position.y = 0;
+      islandGroup.add(topDeck);
+
+      var rimDeck = new THREE.Mesh(new THREE.TorusGeometry(3.35, 0.08, 14, 48), new THREE.MeshStandardMaterial({ color: pinkColor, roughness: 0.35 }));
+      rimDeck.rotation.x = Math.PI / 2;
+      rimDeck.position.y = 0.24;
+      islandGroup.add(rimDeck);
+
+      var underCone = new THREE.Mesh(new THREE.ConeGeometry(2.85, 2.2, 8), underConeMat);
+      underCone.rotation.x = Math.PI;
+      underCone.position.y = -1.35;
+      islandGroup.add(underCone);
+
+      // Central core crystal representing Areanna's Full-Stack architecture
+      var coreMat = new THREE.MeshStandardMaterial({
+        color: accentPink,
+        emissive: accentLav,
+        emissiveIntensity: 0.22,
+        roughness: 0.22,
+        metalness: 0.35
+      });
+      var coreCrystal = new THREE.Mesh(new THREE.OctahedronGeometry(0.78, 0), coreMat);
+      coreCrystal.position.set(0, 1.35, 0);
+      islandGroup.add(coreCrystal);
+
+      var orbitRing = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.025, 10, 64), ringMat);
+      orbitRing.rotation.x = Math.PI / 2;
+      orbitRing.position.y = 0.85;
+      islandGroup.add(orbitRing);
+
+      // 5 Clickable Tech Nodes placed around the island
+      var nodeSpecs = [
+        { id: 'react', pos: [-2.1, 1.15, 1.3], geo: new THREE.IcosahedronGeometry(0.48, 0), color: accentPink },
+        { id: 'nextjs', pos: [0.0, 1.25, 2.35], geo: new THREE.BoxGeometry(0.72, 0.72, 0.72), color: accentLav },
+        { id: 'nestjs', pos: [2.15, 1.15, 1.15], geo: new THREE.DodecahedronGeometry(0.48, 0), color: accentPink },
+        { id: 'devops', pos: [1.55, 1.25, -1.85], geo: new THREE.TorusGeometry(0.38, 0.16, 12, 24), color: accentLav },
+        { id: 'mobile', pos: [-1.65, 1.2, -1.75], geo: new THREE.CylinderGeometry(0.32, 0.32, 0.78, 16), color: accentPink }
+      ];
+
+      var clickableNodes = [];
+      for (var n = 0; n < nodeSpecs.length; n++) {
+        var sp = nodeSpecs[n];
+        var nMat = new THREE.MeshStandardMaterial({
+          color: sp.color,
+          emissive: sp.color,
+          emissiveIntensity: 0.12,
+          roughness: 0.28,
+          metalness: 0.25
+        });
+        var mesh = new THREE.Mesh(sp.geo, nMat);
+        mesh.position.set(sp.pos[0], sp.pos[1], sp.pos[2]);
+        mesh.userData = { nodeId: sp.id, baseY: sp.pos[1], phase: n * 1.1 };
+        islandGroup.add(mesh);
+        clickableNodes.push(mesh);
+
+        // Mini pedestal under each node
+        var ped = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.38, 0.48, 0.22, 16),
+          new THREE.MeshStandardMaterial({ color: baseColor, roughness: 0.5 })
+        );
+        ped.position.set(sp.pos[0], 0.35, sp.pos[2]);
+        islandGroup.add(ped);
+      }
+
+      // Pointer drag & raycasting
+      var isDragging = false;
+      var dragDistance = 0;
+      var prevX = 0;
+      var prevY = 0;
+      var targetRotY = -0.35;
+      var targetRotX = 0.08;
+      var raycaster = new THREE.Raycaster();
+      var pointer = new THREE.Vector2();
+
+      wrap.addEventListener('pointerdown', function (e) {
+        isDragging = true;
+        dragDistance = 0;
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+
+      window.addEventListener('pointermove', function (e) {
+        if (!isDragging) return;
+        var dx = e.clientX - prevX;
+        var dy = e.clientY - prevY;
+        dragDistance += Math.abs(dx) + Math.abs(dy);
+        targetRotY += dx * 0.008;
+        targetRotX = Math.max(-0.35, Math.min(0.45, targetRotX + dy * 0.004));
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+
+      window.addEventListener('pointerup', function (e) {
+        if (!isDragging) return;
+        isDragging = false;
+        if (dragDistance < 8) {
+          var rect = renderer.domElement.getBoundingClientRect();
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointer, camera);
+          var hits = raycaster.intersectObjects(clickableNodes, false);
+          if (hits.length > 0 && hits[0].object.userData.nodeId) {
+            selectIslandNode(hits[0].object.userData.nodeId);
+          }
+        }
+      });
+
+      islandObj = {
+        renderer: renderer,
+        scene: scene,
+        camera: camera,
+        islandGroup: islandGroup,
+        clickableNodes: clickableNodes,
+        topDeckMat: topDeckMat,
+        underConeMat: underConeMat,
+        ringMat: ringMat,
+        resetCamera: function () {
+          targetRotY = -0.35;
+          targetRotX = 0.08;
+        }
+      };
+
+      var clock = new THREE.Clock();
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function animateIsland() {
+        requestAnimationFrame(animateIsland);
+        var t = clock.getElapsedTime();
+        if (!isDragging && !prefersReduced) {
+          targetRotY += 0.0018;
+        }
+        islandGroup.rotation.y += (targetRotY - islandGroup.rotation.y) * 0.08;
+        islandGroup.rotation.x += (targetRotX - islandGroup.rotation.x) * 0.08;
+
+        if (!prefersReduced) {
+          coreCrystal.rotation.y = t * 0.55;
+          coreCrystal.position.y = 1.35 + Math.sin(t * 1.6) * 0.09;
+        }
+
+        for (var i = 0; i < clickableNodes.length; i++) {
+          var nd = clickableNodes[i];
+          var isSel = nd.userData.nodeId === appState.selectedNode;
+          var targetScale = isSel ? 1.32 : 1.0;
+          nd.scale.x += (targetScale - nd.scale.x) * 0.12;
+          nd.scale.y += (targetScale - nd.scale.y) * 0.12;
+          nd.scale.z += (targetScale - nd.scale.z) * 0.12;
+          nd.material.emissiveIntensity = isSel ? 0.55 : 0.12;
+          if (!prefersReduced) {
+            nd.position.y = nd.userData.baseY + Math.sin(t * 1.8 + nd.userData.phase) * 0.08;
+            nd.rotation.y += isSel ? 0.02 : 0.007;
+          }
+        }
+        renderer.render(scene, camera);
+      }
+      animateIsland();
+
+      window.addEventListener('resize', function () {
+        var nw = wrap.clientWidth || 640;
+        var nh = wrap.clientHeight || 440;
+        camera.aspect = nw / nh;
+        camera.updateProjectionMatrix();
+        renderer.setSize(nw, nh);
+      });
+    }
+
+    function refreshThreeColors() {
+      var pinkColor = new THREE.Color(readTokenColor('--mesh-pink', '#f4a8c8'));
+      var lavColor = new THREE.Color(readTokenColor('--mesh-lavender', '#c2b0f2'));
+      var ivoryColor = new THREE.Color(readTokenColor('--mesh-ivory', '#fff4f8'));
+      if (bgSceneObj) {
+        bgSceneObj.mat1.color.copy(pinkColor);
+        bgSceneObj.mat2.color.copy(lavColor);
+        bgSceneObj.pMat.color.copy(lavColor);
+      }
+      if (islandObj) {
+        islandObj.topDeckMat.color.copy(ivoryColor);
+        islandObj.underConeMat.color.copy(lavColor);
+        islandObj.ringMat.color.copy(pinkColor);
+      }
+    }
+
+    function resetIslandCamera() {
+      if (islandObj && typeof islandObj.resetCamera === 'function') {
+        islandObj.resetCamera();
+      }
+    }
+
+    /* =========================================================================
+       7. INTERACTIVE ISLAND INSPECTOR & NAVIGATION
+       ========================================================================= */
+    function selectIslandNode(nodeId) {
+      var data = ISLAND_DATA[nodeId];
+      if (!data) return;
+      appState.selectedNode = nodeId;
+      saveAppState();
+
+      var allChips = document.querySelectorAll('.node-chip');
+      for (var i = 0; i < allChips.length; i++) {
+        allChips[i].classList.remove('active');
+      }
+      var activeChip = document.getElementById('chip-' + nodeId);
+      if (activeChip) activeChip.classList.add('active');
+
+      var badgeEl = document.getElementById('ins-badge');
+      var titleEl = document.getElementById('ins-title');
+      var sumEl = document.getElementById('ins-summary');
+      var tagsEl = document.getElementById('ins-tags');
+      var ptsEl = document.getElementById('ins-points');
+      var srcEl = document.getElementById('ins-source-count');
+
+      if (badgeEl) badgeEl.textContent = data.badge;
+      if (titleEl) titleEl.textContent = data.title;
+      if (sumEl) sumEl.textContent = data.summary;
+      if (srcEl) srcEl.textContent = data.sourceNote;
+
+      if (tagsEl) {
+        tagsEl.innerHTML = data.tags.map(function (t) {
+          return `<span class="tech-tag">${t}</span>`;
+        }).join('');
+      }
+      if (ptsEl) {
+        ptsEl.innerHTML = data.points.map(function (p) {
+          return `<li>${p}</li>`;
+        }).join('');
+      }
+    }
+
+    function scrollToSection(id) {
+      var target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function focusIslandAndScroll(nodeId) {
+      selectIslandNode(nodeId);
+      scrollToSection('ecosistema');
+    }
+
+    function filterProjectsFromInspector() {
+      filterProjects(appState.selectedNode);
+      scrollToSection('proyectos');
+    }
+
+    /* =========================================================================
+       8. TIMELINE ROUTE LOGIC
+       ========================================================================= */
+    function selectTimelineStage(idx) {
+      var stage = TIMELINE_STAGES[idx];
+      if (!stage) return;
+      appState.timelineStage = idx;
+      saveAppState();
+
+      for (var i = 0; i < TIMELINE_STAGES.length; i++) {
+        var btn = document.getElementById('tl-btn-' + i);
+        if (btn) {
+          if (i === idx) btn.classList.add('active');
+          else btn.classList.remove('active');
+        }
+      }
+
+      var b = document.getElementById('tl-badge');
+      var t = document.getElementById('tl-title');
+      var d = document.getElementById('tl-desc');
+      var m = document.getElementById('tl-modules');
+      if (b) b.textContent = stage.badge;
+      if (t) t.textContent = stage.title;
+      if (d) d.textContent = stage.desc;
+      if (m) {
+        m.innerHTML = stage.modules.map(function (mod) {
+          return `<div class="module-chip-item"><span class="module-code">${mod.code}</span><span>${mod.label}</span></div>`;
+        }).join('');
+      }
+    }
+
+    /* =========================================================================
+       9. PROJECTS GRID, 3D HOVER TILT & EXPANDABLE ARCHITECTURE
+       ========================================================================= */
+    function renderProjects() {
+      var grid = document.getElementById('projects-grid');
+      if (!grid) return;
+
+      var list = PROJECTS_DATA.filter(function (p) {
+        return appState.projectFilter === 'all' || p.category === appState.projectFilter;
+      });
+
+      grid.innerHTML = list.map(function (p) {
+        var isOpen = appState.expandedProjects.indexOf(p.id) !== -1;
+        var stackHtml = p.stack.map(function (s) {
+          return `<span class="tech-tag">${s}</span>`;
+        }).join('');
+        var flowHtml = p.flow.map(function (f, i) {
+          var sep = i < p.flow.length - 1 ? `<span aria-hidden="true">→</span>` : ``;
+          return `<span class="arch-step">${f}</span>${sep}`;
+        }).join('');
+        var pointsHtml = p.archPoints.map(function (pt) {
+          return `<li>${pt}</li>`;
+        }).join('');
+
+        return `
+          <div class="card-3d-wrapper">
+            <article class="project-card" onmousemove="tiltCard3D(event, this)" onmouseleave="resetCard3D(this)">
+              <div class="project-card-head">
+                <span class="project-domain-tag">${p.domainLabel}</span>
+                <span class="cube-3d-badge" style="width:34px;height:34px;" aria-hidden="true">
+                  <i data-lucide="cpu" width="16" height="16"></i>
+                </span>
+              </div>
+              <h3 class="project-title">${p.title}</h3>
+              <p class="project-desc">${p.desc}</p>
+              <div class="tech-tags-wrap">${stackHtml}</div>
+              <button type="button" class="arch-toggle-btn" onclick="toggleArchitecture('${p.id}')" aria-expanded="${isOpen ? 'true' : 'false'}">
+                <span>${isOpen ? 'Ocultar arquitectura y flujo' : 'Ver arquitectura y flujo de datos'}</span>
+                <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" width="16" height="16" aria-hidden="true"></i>
+              </button>
+              <div class="arch-drawer ${isOpen ? 'open' : ''}" id="drawer-${p.id}">
+                <div class="arch-flow">${flowHtml}</div>
+                <ul class="arch-list">${pointsHtml}</ul>
+              </div>
+            </article>
+          </div>
+        `;
+      }).join('');
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function filterProjects(cat) {
+      appState.projectFilter = cat;
+      saveAppState();
+      var pills = document.querySelectorAll('.filter-pill');
+      for (var i = 0; i < pills.length; i++) {
+        pills[i].classList.remove('active');
+      }
+      var targetPill = document.getElementById('flt-' + cat);
+      if (targetPill) targetPill.classList.add('active');
+      renderProjects();
+    }
+
+    function toggleArchitecture(projectId) {
+      var idx = appState.expandedProjects.indexOf(projectId);
+      if (idx === -1) appState.expandedProjects.push(projectId);
+      else appState.expandedProjects.splice(idx, 1);
+      saveAppState();
+      renderProjects();
+    }
+
+    function tiltCard3D(e, cardEl) {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced || !cardEl) return;
+      var rect = cardEl.getBoundingClientRect();
+      var x = (e.clientX - rect.left) / rect.width - 0.5;
+      var y = (e.clientY - rect.top) / rect.height - 0.5;
+      var rotY = x * 7;
+      var rotX = -y * 7;
+      cardEl.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-3px)`;
+    }
+
+    function resetCard3D(cardEl) {
+      if (!cardEl) return;
+      cardEl.style.transform = `perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)`;
+    }
+
+    /* =========================================================================
+       10. PROGRESS BADGES & INTERACTIVE REVIEW CHECKLIST
+       ========================================================================= */
+    function renderBadges() {
+      var grid = document.getElementById('badges-grid');
+      var counterEl = document.getElementById('review-counter-text');
+      if (!grid) return;
+
+      if (counterEl) {
+        counterEl.textContent = `${appState.reviewedAreas.length} de ${PROGRESS_BADGES.length} áreas revisadas`;
+      }
+
+      grid.innerHTML = PROGRESS_BADGES.map(function (b) {
+        var pct = Math.round((b.completed / b.total) * 100);
+        var isChecked = appState.reviewedAreas.indexOf(b.id) !== -1;
+        return `
+          <article class="progress-card">
+            <div class="progress-header">
+              <strong style="color:var(--on-surface);">${b.area}</strong>
+              <span class="badge-verified">
+                <i data-lucide="award" width="13" height="13" aria-hidden="true"></i>
+                <span>${b.completed}/${b.total} ${b.unit}</span>
+              </span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso en ${b.area}">
+              <div class="progress-fill" style="width:${pct}%"></div>
+            </div>
+            <p style="margin:0;font-size:0.86rem;color:var(--on-surface-variant);">${b.detail}</p>
+            <button type="button" class="review-toggle-btn ${isChecked ? 'checked' : ''}" onclick="toggleReviewedArea('${b.id}')">
+              <i data-lucide="${isChecked ? 'check-circle-2' : 'circle'}" width="16" height="16" aria-hidden="true"></i>
+              <span>${isChecked ? 'Área revisada' : 'Marcar como revisada'}</span>
+            </button>
+          </article>
+        `;
+      }).join('');
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function toggleReviewedArea(areaId) {
+      var idx = appState.reviewedAreas.indexOf(areaId);
+      if (idx === -1) appState.reviewedAreas.push(areaId);
+      else appState.reviewedAreas.splice(idx, 1);
+      saveAppState();
+      renderBadges();
+    }
+
+    function resetReviewedAreas(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = `<i data-lucide="alert-circle" width="15" height="15" aria-hidden="true"></i><span>Confirmar reinicio</span>`;
+        if (window.lucide) window.lucide.createIcons();
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = `<i data-lucide="refresh-cw" width="15" height="15" aria-hidden="true"></i><span>Reiniciar revisión</span>`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 3200);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="refresh-cw" width="15" height="15" aria-hidden="true"></i><span>Reiniciar revisión</span>`;
+      appState.reviewedAreas = [];
+      saveAppState();
+      renderBadges();
+      showToast(`Lista de revisión reiniciada`);
+    }
+
+    /* =========================================================================
+       11. EXPORT VERIFIED TECHNICAL SUMMARY (.TXT)
+       ========================================================================= */
+    function exportTechnicalSummary() {
+      var lines = [
+        `PERFIL TÉCNICO VERIFICABLE — AREANNA NICOL BOQUILLON CEBALLOS`,
+        `================================================================`,
+        ``,
+        `1. REACT Y TYPESCRIPT (21 lecciones + Proyecto práctico TodoApp CRUD)`,
+        `- React declarativo, Virtual DOM, JSX (Babel), Vite, CSS Modules.`,
+        `- Hooks: useState (inmutabilidad), useEffect, Fetch API (GET/POST/PATCH/DELETE).`,
+        `- TypeScript: Interfaces, enumeraciones, promesas, async/await, Giphy API.`,
+        ``,
+        `2. NEXT.JS 14+ FULL-STACK & TESLOSHOP (26 módulos)`,
+        `- SSR, CSR, ISR, Server Actions, Optimistic Updates, API Routes (AdminTodos).`,
+        `- Redux + LocalStorage, Cookies (Server/Client), Auth.js / NextAuth.`,
+        `- Arquitectura TesloShop: paginación servidor, carrito, órdenes, PayPal y Vercel/Docker.`,
+        ``,
+        `3. BACKEND CON NESTJS Y TYPESCRIPT (17 módulos)`,
+        `- Nest CLI Resource (Brands CRUD), DTOs y validación de datos.`,
+        `- MongoDB (Pokedex, Seed, Paginación) y PostgreSQL con TypeORM (relaciones).`,
+        `- Carga de archivos, Auth, OpenAPI, WebSockets y Dockerización.`,
+        ``,
+        `4. DEVOPS: DOCKER, GITHUB ACTIONS & KUBERNETES (11 módulos)`,
+        `- Volúmenes, Redes, Docker Compose multi-container, Multi-Stage Build.`,
+        `- Registros, CI/CD con GitHub Actions, Nginx e introducción a Kubernetes (K8s).`,
+        ``,
+        `5. MÓVIL CON REACT NATIVE & EXPO (21 módulos)`,
+        `- Navegación Tabs/Drawer, TanStack Query (MoviesApp), Theme Changer.`,
+        `- Hardware: Push Notifications, MapsApp (permisos/controles), Cámara/Galería.`,
+        `- Productos App con backend propio y publicación en PlayStore y AppStore.`
+      ];
+      var content = lines.join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'Perfil_Tecnico_Areanna_Boquillon.txt'
+        });
+        showToast(`Resumen técnico descargado`);
+      } else {
+        showToast(`Descarga no disponible fuera del entorno anfitrión`);
+      }
+    }
+
+    /* =========================================================================
+       12. INITIALIZATION
+       ========================================================================= */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.theme) appState.theme = saved.theme;
+            if (saved.selectedNode && ISLAND_DATA[saved.selectedNode]) appState.selectedNode = saved.selectedNode;
+            if (typeof saved.timelineStage === 'number') appState.timelineStage = saved.timelineStage;
+            if (saved.projectFilter) appState.projectFilter = saved.projectFilter;
+            if (Array.isArray(saved.expandedProjects)) appState.expandedProjects = saved.expandedProjects;
+            if (Array.isArray(saved.reviewedAreas)) appState.reviewedAreas = saved.reviewedAreas;
+          }
+        } catch (err) {}
+      }
+
+      applyTheme(appState.theme);
+      selectIslandNode(appState.selectedNode);
+      selectTimelineStage(appState.timelineStage);
+      filterProjects(appState.projectFilter);
+      renderBadges();
+
+      initBackgroundMesh();
+      initInteractive3DIsland();
+      replayHeroTyping();
+      initSectionHeadingTyping();
+
+      if (window.lucide) window.lucide.createIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
