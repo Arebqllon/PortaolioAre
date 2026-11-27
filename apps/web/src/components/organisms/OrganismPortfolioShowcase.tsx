@@ -643,7 +643,7 @@ export function OrganismPortfolioShowcase() {
                     <div className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${tech.accent} p-2 transition-transform duration-300 group-hover:scale-105`}>
                       {!isMissing ? (
                         <img
-                          src={tech.iconSrc}
+                          src={assetUrl(tech.iconSrc)}
                           onError={() => markIconMissing(tech.iconSrc)}
                           alt={tech.name}
                           style={{ transform: `scale(${scaleFactor})` }}
@@ -897,7 +897,7 @@ export function OrganismPortfolioShowcase() {
                         >
                           {node.iconSrc && !hasMissingPng ? (
                             <img
-                              src={node.iconSrc}
+                              src={assetUrl(node.iconSrc)}
                               onError={() => markIconMissing(node.iconSrc!)}
                               alt={node.pillLabel}
                               className="h-full w-full object-contain drop-shadow"
