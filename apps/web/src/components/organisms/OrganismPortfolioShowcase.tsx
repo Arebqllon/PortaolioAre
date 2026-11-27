@@ -168,10 +168,9 @@ const ECOSYSTEM_NODES: EcosystemNode[] = [
 
 function assetUrl(p: string): string {
   if (!p.startsWith("/")) return p;
-  if (typeof window !== "undefined" && window.location.pathname.startsWith("/PortaolioAre")) {
-    return `/PortaolioAre${p}`;
-  }
-  return p;
+  const prefix = process.env.NODE_ENV === "production" ? "/PortaolioAre" : "";
+  if (p.startsWith("/PortaolioAre/")) return p;
+  return `${prefix}${p}`;
 }
 
 export function OrganismPortfolioShowcase() {
